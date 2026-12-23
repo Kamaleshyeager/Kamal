@@ -3,26 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kamalesh Nutakki — Data Engineer</title>
-<meta name="description" content="Kamalesh Nutakki — Data Engineer at TCS (JLR account). Working with Informatica, Monte Carlo, BigQuery, GCS, Python, Cloud Shell Editor, Power Automate, and GitLab.">
+<title>Kamalesh Nutakki — Data Systems &amp; Pipeline Map</title>
+<meta name="description" content="Kamalesh Nutakki — Data Engineer at TCS (JLR account). Interactive transit-style portfolio covering Informatica, Monte Carlo, BigQuery, GCS, Python, Cloud Shell Editor, Power Automate, and GitLab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF9F6;
-    --surface: #FFFFFF;
-    --surface-subtle: #F2F0EA;
-    --ink: #18181B;
-    --ink-secondary: #52525B;
-    --ink-muted: #71717A;
-    --border: #E4E1D9;
-    --border-strong: #CCC7BA;
-    --accent: #0F4C5C;
-    --accent-soft: #E8F1F3;
-    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    --maxw: 880px;
+    --paper: #F4F1EA;
+    --paper-deep: #EBE6DA;
+    --card: #FBF9F5;
+    --ink: #141413;
+    --ink-soft: #43433F;
+    --ink-muted: #6C6A63;
+    --rule: #CFC9BC;
+    --rule-strong: #141413;
+
+    /* Swiss Transit Line Palette */
+    --line-a: #C83228; /* Ingestion: GCS -> Informatica -> BigQuery */
+    --line-b: #1D5B9B; /* Observability: Monte Carlo -> BigQuery */
+    --line-c: #C97D00; /* Automation: Python -> Cloud Shell -> Power Automate -> GitLab */
+    --line-d: #1F6E4C; /* GenAI: GPT/Claude/Gemini -> Data Cleaning */
+
+    --display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --maxw: 1080px;
   }
 
   * {
@@ -33,124 +39,194 @@
 
   html {
     scroll-behavior: smooth;
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.65;
+    font-family: var(--body);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   body {
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
   }
 
   a {
-    color: var(--accent);
+    color: inherit;
     text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 2px solid var(--line-b);
+    outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  .container {
+  .wrap {
     max-width: var(--maxw);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 20px;
   }
 
-  /* Header / Navigation */
-  .site-header {
+  /* ============== Top Transit Masthead ============== */
+  .masthead {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(250, 249, 246, 0.94);
+    z-index: 40;
+    background: rgba(244, 241, 234, 0.96);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--ink);
   }
 
-  .nav-bar {
+  .masthead-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    height: 58px;
+    gap: 12px;
+    height: 60px;
   }
 
   .brand {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
 
-  .brand:hover {
-    text-decoration: none;
-    color: var(--accent);
+  .roundel {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .roundel::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    height: 4px;
+    background: var(--line-a);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: -1;
   }
 
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 22px;
-    font-size: 14px;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   .nav-links a {
-    color: var(--ink-secondary);
+    color: var(--ink-soft);
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
   }
 
   .nav-links a:hover {
     color: var(--ink);
-    text-decoration: none;
+    border-bottom-color: var(--line-a);
   }
 
-  /* Hero */
+  /* ============== Multi-line Color Strip ============== */
+  .line-ribbon {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 6px;
+  }
+
+  .line-ribbon span:nth-child(1) { background: var(--line-a); }
+  .line-ribbon span:nth-child(2) { background: var(--line-b); }
+  .line-ribbon span:nth-child(3) { background: var(--line-c); }
+  .line-ribbon span:nth-child(4) { background: var(--line-d); }
+
+  /* ============== Hero ============== */
   .hero {
-    padding: 64px 0 44px;
-    border-bottom: 1px solid var(--border);
+    padding: 44px 0 36px;
   }
 
-  .hero-meta {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--ink-muted);
+  .hero-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
     margin-bottom: 16px;
-    letter-spacing: 0.01em;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  .b-a { background: var(--line-a); }
+  .b-b { background: var(--line-b); }
+  .b-c { background: var(--line-c); color: #141413; }
+  .b-d { background: var(--line-d); }
+  .b-k { background: var(--ink); color: var(--paper); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 32px;
+    align-items: end;
   }
 
   .hero h1 {
-    font-size: clamp(32px, 5vw, 46px);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
     margin-bottom: 18px;
   }
 
   .hero-lead {
-    font-size: 17px;
-    line-height: 1.65;
-    color: var(--ink-secondary);
-    max-width: 660px;
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    max-width: 600px;
     margin-bottom: 24px;
+    line-height: 1.62;
   }
 
   .hero-lead strong {
@@ -161,449 +237,811 @@
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 10px;
-    margin-bottom: 36px;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 500;
-    padding: 9px 16px;
-    border-radius: 5px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 11px 16px;
+    border: 2px solid var(--ink);
+    background: var(--card);
     color: var(--ink);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
   }
 
   .btn:hover {
-    text-decoration: none;
-    border-color: var(--ink);
-    background: var(--surface-subtle);
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-1px);
   }
 
   .btn-primary {
     background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
+    color: var(--paper);
   }
 
   .btn-primary:hover {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--line-a);
+    border-color: var(--line-a);
     color: #fff;
   }
 
-  /* Summary strip */
-  .facts {
+  /* Station Info Box (right side of hero) */
+  .hero-plate {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    padding: 18px;
+  }
+
+  .plate-head {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .plate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 13px;
+  }
+
+  .plate-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .plate-key {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .plate-val {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  /* ============== Departure Board (Key Metrics) ============== */
+  .board {
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    margin: 8px 0 0;
+  }
+
+  .board-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
   }
 
-  .fact-label {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
+  .board-cell {
+    padding: 18px 20px;
+    border-right: 1px solid rgba(244, 241, 234, 0.16);
+  }
+
+  .board-cell:last-child {
+    border-right: none;
+  }
+
+  .board-label {
+    font-family: var(--mono);
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--ink-muted);
-    margin-bottom: 4px;
+    letter-spacing: 0.08em;
+    color: #A8A397;
+    margin-bottom: 6px;
   }
 
-  .fact-value {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
+  .board-val {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
 
-  /* Sections */
+  .board-sub {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #CBC6BA;
+    margin-top: 4px;
+  }
+
+  /* ============== Section Headings ============== */
   section {
-    padding: 48px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 52px 0;
+    border-bottom: 2px solid var(--ink);
   }
 
   section:last-of-type {
     border-bottom: none;
   }
 
-  .section-head {
+  .sec-head {
     display: flex;
-    align-items: baseline;
     justify-content: space-between;
+    align-items: flex-end;
     flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 24px;
   }
 
-  .section-head h2 {
-    font-size: 13px;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
+  .sec-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
-  /* Current focus table */
-  .focus-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+  .sec-code {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 8px;
+  }
+
+  .sec-head h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .sec-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* ============== Interactive Transit Map ============== */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink-soft);
+  }
+
+  .legend-bar {
+    width: 22px;
+    height: 6px;
+    display: inline-block;
+    border-radius: 99px;
+  }
+
+  .map-shell {
+    border: 2px solid var(--ink);
+    background: var(--card);
     overflow: hidden;
   }
 
-  .focus-item {
-    background: var(--surface);
-    padding: 18px 20px;
+  /* Desktop SVG Transit Diagram */
+  .svg-map-wrap {
+    padding: 18px 14px 8px;
+    border-bottom: 2px solid var(--ink);
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
-  .focus-item h3 {
-    font-size: 15px;
+  .transit-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .station-node {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .station-node:hover .st-ring,
+  .station-node.active .st-ring {
+    stroke-width: 5px;
+    fill: var(--ink);
+  }
+
+  .station-node.active .st-label {
+    font-weight: 700;
+    fill: var(--line-a);
+  }
+
+  .st-ring {
+    fill: #fff;
+    stroke: var(--ink);
+    stroke-width: 3.5px;
+    transition: fill 0.15s ease, stroke-width 0.15s ease;
+  }
+
+  .st-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
     font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 4px;
+    fill: #141413;
   }
 
-  .focus-item p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink-secondary);
+  .st-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    fill: #6C6A63;
   }
 
-  .focus-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    display: inline-block;
+  /* Station Inspector Panel */
+  .inspector {
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: start;
+    background: var(--card);
+  }
+
+  .inspector-badge-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 90px;
+  }
+
+  .inspector-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 6px;
   }
 
-  /* Experience */
-  .role-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
+  .inspector h3 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
-  .role-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-  }
-
-  .role-org {
-    font-size: 15px;
-    color: var(--ink-secondary);
-    margin-top: 2px;
-  }
-
-  .role-date {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .role-bullets {
-    padding-left: 18px;
-    color: var(--ink-secondary);
-    font-size: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .role-bullets strong {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .inline-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .chip {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-secondary);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: 4px;
-  }
-
-  /* Stack table */
-  .stack-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14.5px;
-  }
-
-  .stack-table tr {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stack-table tr:last-child {
-    border-bottom: none;
-  }
-
-  .stack-table th {
-    text-align: left;
-    vertical-align: top;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    padding: 14px 16px 14px 0;
-    width: 210px;
-  }
-
-  .stack-table td {
-    padding: 14px 0;
-    color: var(--ink);
-    line-height: 1.7;
-  }
-
-  .stack-item {
-    display: inline-block;
-    font-size: 14px;
-    color: var(--ink);
-  }
-
-  .stack-item + .stack-item::before {
-    content: "·";
-    color: var(--border-strong);
-    margin: 0 8px;
-  }
-
-  /* Projects */
-  .filter-group {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .filter-btn {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--ink-muted);
-    cursor: pointer;
-    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .filter-btn:hover {
-    color: var(--ink);
-    background: var(--surface-subtle);
-  }
-
-  .filter-btn.active {
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-color: rgba(15, 76, 92, 0.2);
-    font-weight: 500;
-  }
-
-  .project-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .project-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 20px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .project-row:first-child {
-    padding-top: 4px;
-  }
-
-  .project-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .project-kind {
-    font-family: var(--font-mono);
+  .inspector-zone {
+    font-family: var(--mono);
     font-size: 11.5px;
-    color: var(--accent);
-    margin-bottom: 4px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
   }
 
-  .project-row h3 {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 3px;
+  .inspector p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    max-width: 680px;
+  }
+
+  .inspector-hint {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* Mobile Vertical Transit List (replaces SVG on phones) */
+  .mobile-lines {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .m-line-card {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    padding: 16px;
+  }
+
+  .m-line-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
     letter-spacing: -0.01em;
   }
 
-  .project-sub {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-bottom: 8px;
+  .m-track {
+    position: relative;
+    padding-left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
-  .project-desc {
-    font-size: 14.5px;
-    color: var(--ink-secondary);
-    line-height: 1.6;
-    max-width: 650px;
+  .m-track::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 6px;
+    border-radius: 99px;
+    background: var(--track-color, var(--ink));
   }
 
-  .project-metric-box {
-    text-align: right;
-    white-space: nowrap;
-    padding-top: 2px;
+  .m-stop {
+    position: relative;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 2px 0;
+    width: 100%;
+    cursor: pointer;
   }
 
-  .project-metric {
-    font-family: var(--font-mono);
+  .m-stop::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3.5px solid var(--ink);
+  }
+
+  .m-stop.open::before {
+    background: var(--ink);
+  }
+
+  .m-stop-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-weight: 600;
     font-size: 14px;
-    font-weight: 500;
     color: var(--ink);
-    font-variant-numeric: tabular-nums;
   }
 
-  .project-metric-label {
-    font-size: 12px;
+  .m-stop-plus {
+    font-size: 15px;
     color: var(--ink-muted);
   }
 
-  /* Education & Certs */
-  .two-col {
+  .m-stop-desc {
+    display: none;
+    font-family: var(--body);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  .m-stop.open .m-stop-desc {
+    display: block;
+  }
+
+  /* ============== Experience Route Log ============== */
+  .route-card {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    padding: 26px;
+    position: relative;
+  }
+
+  .route-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .route-role {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .route-org {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .route-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+
+  .route-stops {
+    list-style: none;
+    position: relative;
+    padding-left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .route-stops::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    background: var(--line-a);
+  }
+
+  .route-stops li {
+    position: relative;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .route-stops li::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--ink);
+  }
+
+  .route-stops strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .stop-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  /* ============== Projects ============== */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 6px 11px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .filter-btn:hover {
+    background: var(--paper-deep);
+  }
+
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .proj-card {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .proj-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .proj-card.featured {
+    grid-column: span 2;
+  }
+
+  .proj-bar {
+    height: 6px;
+    margin: -22px -22px 16px;
+  }
+
+  .proj-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  .proj-route {
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .proj-card h3 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 5px;
+  }
+
+  .proj-sub {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .proj-desc {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .proj-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--mono);
+  }
+
+  .proj-foot-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .proj-foot-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ============== System Index (Education / Certs / Leadership) ============== */
+  .index-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 36px;
+    gap: 16px;
   }
 
-  .sub-heading {
-    font-family: var(--font-mono);
+  .index-box {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    padding: 22px;
+  }
+
+  .index-box h3 {
+    font-family: var(--mono);
     font-size: 12px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--ink-muted);
-    margin-bottom: 14px;
-  }
-
-  .edu-item {
-    margin-bottom: 20px;
-  }
-
-  .edu-item:last-child {
-    margin-bottom: 0;
-  }
-
-  .edu-degree {
-    font-size: 15.5px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .edu-entry {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .edu-entry:first-of-type { padding-top: 0; }
+  .edu-entry:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+  .edu-deg {
+    font-weight: 600;
+    font-size: 15px;
     color: var(--ink);
   }
 
   .edu-school {
-    font-size: 14.5px;
-    color: var(--ink-secondary);
+    font-size: 14px;
+    color: var(--ink-soft);
   }
 
   .edu-meta {
-    font-family: var(--font-mono);
+    font-family: var(--mono);
     font-size: 12px;
     color: var(--ink-muted);
     margin-top: 3px;
-    font-variant-numeric: tabular-nums;
   }
 
-  .simple-list {
+  .idx-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .simple-list li {
+  .idx-list li {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    font-size: 14.5px;
-    color: var(--ink);
+    font-size: 14px;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px dashed var(--rule);
   }
 
-  .simple-list li:last-child {
+  .idx-list li:last-child {
     border-bottom: none;
     padding-bottom: 0;
   }
 
-  .list-date {
-    font-family: var(--font-mono);
-    font-size: 12px;
+  .idx-year {
+    font-family: var(--mono);
+    font-size: 11.5px;
     color: var(--ink-muted);
     white-space: nowrap;
   }
 
-  /* Contact */
-  .contact-row {
-    display: flex;
-    justify-content: space-between;
+  /* ============== Terminal Station (Contact) ============== */
+  .terminus {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 28px;
+    border: 2px solid var(--ink);
+    margin: 12px 0 36px;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 24px;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
   }
 
-  .contact-copy h3 {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    margin-bottom: 4px;
-  }
-
-  .contact-copy p {
-    font-size: 15px;
-    color: var(--ink-secondary);
-    max-width: 520px;
-  }
-
-  .contact-actions {
+  .terminus-kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #CBC6BA;
+    margin-bottom: 10px;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .terminus h2 {
+    font-family: var(--display);
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .terminus p {
+    color: #D7D2C6;
+    font-size: 15px;
+    max-width: 500px;
+  }
+
+  .terminus-actions {
+    display: flex;
+    flex-direction: column;
     gap: 10px;
   }
 
-  /* Footer */
+  .btn-light {
+    justify-content: center;
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+
+  .btn-light:hover {
+    background: var(--line-c);
+    border-color: var(--line-c);
+    color: var(--ink);
+  }
+
+  .btn-outline-light {
+    justify-content: center;
+    background: transparent;
+    color: var(--paper);
+    border-color: rgba(244, 241, 234, 0.55);
+  }
+
+  .btn-outline-light:hover {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+
   footer {
-    border-top: 1px solid var(--border);
-    padding: 24px 0 40px;
-    font-family: var(--font-mono);
+    border-top: 2px solid var(--ink);
+    padding: 20px 0 36px;
+    font-family: var(--mono);
     font-size: 12px;
     color: var(--ink-muted);
   }
@@ -613,243 +1051,494 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
   /* Toast */
   .toast {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
     background: var(--ink);
-    color: #fff;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    padding: 10px 16px;
-    border-radius: 5px;
+    color: var(--paper);
+    border: 2px solid var(--paper);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 18px;
     opacity: 0;
-    transform: translateY(10px);
     transition: opacity 0.2s ease, transform 0.2s ease;
     pointer-events: none;
+    z-index: 60;
   }
 
   .toast.show {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(-50%) translateY(0);
   }
 
-  @media (max-width: 720px) {
-    .nav-links {
-      gap: 14px;
-      font-size: 13px;
+  /* ============== Responsive Breakpoints ============== */
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
     }
 
-    .nav-links a.hide-sm {
+    .board-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .board-cell:nth-child(2) {
+      border-right: none;
+    }
+
+    .board-cell:nth-child(1),
+    .board-cell:nth-child(2) {
+      border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+    }
+
+    .terminus {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .wrap {
+      padding: 0 16px;
+    }
+
+    .masthead-inner {
+      height: 54px;
+    }
+
+    .nav-links {
+      gap: 12px;
+      font-size: 11px;
+    }
+
+    .nav-links .hide-xs {
       display: none;
     }
 
     .hero {
-      padding: 44px 0 32px;
+      padding: 28px 0 26px;
     }
 
-    .facts {
-      grid-template-columns: repeat(2, 1fr);
+    .hero-lead {
+      font-size: 15.5px;
     }
 
-    .focus-grid {
-      grid-template-columns: 1fr;
+    .hero-actions .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 12px;
     }
 
-    .stack-table th,
-    .stack-table td {
-      display: block;
-      width: 100%;
-      padding: 4px 0;
+    /* Switch from wide SVG to native-feeling vertical metro lines */
+    .map-shell {
+      display: none;
     }
 
-    .stack-table tr {
-      display: block;
-      padding: 12px 0;
-    }
-
-    .project-row {
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .project-metric-box {
-      text-align: left;
+    .mobile-lines {
       display: flex;
-      gap: 8px;
-      align-items: baseline;
     }
 
-    .two-col {
+    section {
+      padding: 36px 0;
+    }
+
+    .route-card {
+      padding: 18px;
+    }
+
+    .proj-grid {
       grid-template-columns: 1fr;
-      gap: 28px;
+    }
+
+    .proj-card.featured {
+      grid-column: span 1;
+    }
+
+    .index-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .terminus {
+      padding: 28px 20px;
     }
   }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container nav-bar">
-    <a class="brand" href="#top">Kamalesh Nutakki</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#top">
+      <span class="roundel" aria-hidden="true">KN</span>
+      <span>KAMALESH NUTAKKI</span>
+    </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#stack">Stack</a>
+      <a href="#map">Map</a>
+      <a href="#experience">Route</a>
       <a href="#projects">Projects</a>
-      <a href="#education" class="hide-sm">Education</a>
+      <a href="#index" class="hide-xs">Index</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
+  <div class="line-ribbon" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
 </header>
 
-<main id="top" class="container">
+<main id="top">
 
-  <section class="hero">
-    <div class="hero-meta">Data Engineer &middot; Pune, India &middot; TCS (JLR Account)</div>
-    <h1>Kamalesh Nutakki</h1>
-    <p class="hero-lead">
-      Data Engineer working on enterprise pipelines and observability on Google Cloud Platform. Day to day I build and maintain workflows across <strong>Informatica</strong>, <strong>BigQuery</strong>, <strong>GCS</strong>, <strong>Monte Carlo</strong>, and <strong>Python</strong>, using <strong>Cloud Shell Editor</strong>, <strong>Power Automate</strong>, and <strong>GitLab</strong> to ship and automate reliable data operations.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="mailto:kamalesh.nutakki@gmail.com">kamalesh.nutakki@gmail.com</a>
-      <a class="btn" href="https://github.com/Kamaleshyeager" target="_blank" rel="noopener">GitHub &nearr;</a>
-      <a class="btn" href="https://www.linkedin.com/in/kamalesh-nutakki-a76051229/" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+  <div class="wrap hero">
+    <div class="hero-kicker">
+      <span class="badge b-a">A</span>
+      <span class="badge b-b">B</span>
+      <span class="badge b-c">C</span>
+      <span class="badge b-d">D</span>
+      <span>DATA ENGINEERING SYSTEM MAP &middot; PUNE, IN</span>
     </div>
 
-    <div class="facts">
+    <div class="hero-grid">
       <div>
-        <div class="fact-label">Current Role</div>
-        <div class="fact-value">TCS &middot; JLR</div>
+        <h1>Data Moves<br>On Schedule.</h1>
+        <p class="hero-lead">
+          I'm <strong>Kamalesh Nutakki</strong>, a Data Engineer at <strong>TCS (JLR Account)</strong>. I keep enterprise pipelines moving across <strong>GCS</strong>, <strong>Informatica</strong>, and <strong>BigQuery</strong>, monitor data health with <strong>Monte Carlo</strong>, and automate workflows using <strong>Python</strong>, <strong>Cloud Shell Editor</strong>, <strong>Power Automate</strong>, <strong>GitLab</strong>, and LLMs.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#map">Explore System Map &darr;</a>
+          <a class="btn" href="https://github.com/Kamaleshyeager" target="_blank" rel="noopener">GitHub &nearr;</a>
+          <a class="btn" href="https://www.linkedin.com/in/kamalesh-nutakki-a76051229/" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+        </div>
       </div>
-      <div>
-        <div class="fact-label">Core Platform</div>
-        <div class="fact-value">GCP &middot; BigQuery</div>
+
+      <aside class="hero-plate" aria-label="Station metadata">
+        <div class="plate-head">
+          <span>SERVICE INFO</span>
+          <span>18.52&deg;N 73.85&deg;E</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-key">Operator</span>
+          <span class="plate-val">TCS &middot; JLR</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-key">Depot</span>
+          <span class="plate-val">Pune, Maharashtra</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-key">Primary Line</span>
+          <span class="plate-val">GCP &middot; BigQuery</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-key">Status</span>
+          <span class="plate-val">Active (Feb 2026–)</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Departure Board Stats -->
+  <div class="board" aria-label="Key metrics">
+    <div class="wrap board-grid">
+      <div class="board-cell">
+        <div class="board-label">EDW Scale</div>
+        <div class="board-val">100k+</div>
+        <div class="board-sub">records processed</div>
       </div>
-      <div>
-        <div class="fact-label">B.Tech CSE</div>
-        <div class="fact-value">8.94 / 10 GPA</div>
+      <div class="board-cell">
+        <div class="board-label">LLM Automation</div>
+        <div class="board-val">20–30%</div>
+        <div class="board-sub">manual effort cut</div>
       </div>
-      <div>
-        <div class="fact-label">LLM Automation</div>
-        <div class="fact-value">~20&ndash;30% less effort</div>
+      <div class="board-cell">
+        <div class="board-label">Hackathons</div>
+        <div class="board-val">02</div>
+        <div class="board-sub">TCS AI builds</div>
       </div>
+      <div class="board-cell">
+        <div class="board-label">B.Tech CSE</div>
+        <div class="board-val">8.94</div>
+        <div class="board-sub">GPA / 10 &middot; VIT-AP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Transit Map -->
+  <section id="map">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-code">01</span>
+          <h2>System Map</h2>
+        </div>
+        <span class="sec-note">Select any station to inspect what I build with it</span>
+      </div>
+
+      <div class="legend" aria-label="Line legend">
+        <span class="legend-item"><span class="legend-bar" style="background:var(--line-a)"></span><strong>Line A:</strong> Ingestion &amp; EDW</span>
+        <span class="legend-item"><span class="legend-bar" style="background:var(--line-b)"></span><strong>Line B:</strong> Observability &amp; BI</span>
+        <span class="legend-item"><span class="legend-bar" style="background:var(--line-c)"></span><strong>Line C:</strong> Automation &amp; CI/CD</span>
+        <span class="legend-item"><span class="legend-bar" style="background:var(--line-d)"></span><strong>Line D:</strong> GenAI &amp; ML</span>
+      </div>
+
+      <!-- Desktop Interactive SVG Schematic -->
+      <div class="map-shell">
+        <div class="svg-map-wrap">
+          <svg class="transit-svg" viewBox="0 0 980 330" role="img" aria-label="Interactive transit map of Kamalesh Nutakki's data engineering tools">
+            <!-- Line A: Ingestion (Red) -->
+            <path d="M 70 85 L 250 85 L 430 85 L 610 85" fill="none" stroke="#C83228" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Line B: Observability (Blue) -->
+            <path d="M 250 175 L 430 175 L 520 175 L 610 95 L 770 95 L 910 95" fill="none" stroke="#1D5B9B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Line C: Automation & CI/CD (Ochre) -->
+            <path d="M 70 260 L 250 260 L 430 260 L 610 260 L 790 260" fill="none" stroke="#C97D00" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Vertical interchange connector: Python <-> Informatica/Monte Carlo -->
+            <path d="M 250 260 L 250 175" fill="none" stroke="#C97D00" stroke-width="5" stroke-dasharray="6 5"/>
+            <!-- Line D: GenAI & ML (Green) -->
+            <path d="M 610 175 L 790 175 L 910 175" fill="none" stroke="#1F6E4C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 610 95 L 610 175" fill="none" stroke="#1F6E4C" stroke-width="5" stroke-dasharray="6 5"/>
+
+            <!-- Line Start Badges -->
+            <rect x="14" y="72" width="26" height="26" rx="4" fill="#C83228"/>
+            <text x="27" y="90" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">A</text>
+
+            <rect x="194" y="162" width="26" height="26" rx="4" fill="#1D5B9B"/>
+            <text x="207" y="180" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">B</text>
+
+            <rect x="14" y="247" width="26" height="26" rx="4" fill="#C97D00"/>
+            <text x="27" y="265" text-anchor="middle" fill="#141413" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">C</text>
+
+            <rect x="554" y="162" width="26" height="26" rx="4" fill="#1F6E4C"/>
+            <text x="567" y="180" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">D</text>
+
+            <!-- Stations: Line A -->
+            <g class="station-node" data-station="gcs" tabindex="0" role="button" aria-label="Google Cloud Storage station">
+              <circle class="st-ring" cx="70" cy="85" r="11"/>
+              <text class="st-label" x="70" y="56" text-anchor="middle">GCS</text>
+              <text class="st-sub" x="70" y="114" text-anchor="middle">STAGING BUCKETS</text>
+            </g>
+
+            <g class="station-node active" data-station="informatica" tabindex="0" role="button" aria-label="Informatica station">
+              <circle class="st-ring" cx="250" cy="85" r="12"/>
+              <text class="st-label" x="250" y="56" text-anchor="middle">INFORMATICA</text>
+              <text class="st-sub" x="250" y="114" text-anchor="middle">ETL / INTEGRATION</text>
+            </g>
+
+            <g class="station-node" data-station="sql" tabindex="0" role="button" aria-label="SQL and EDW station">
+              <circle class="st-ring" cx="430" cy="85" r="11"/>
+              <text class="st-label" x="430" y="56" text-anchor="middle">SQL / EDW</text>
+              <text class="st-sub" x="430" y="114" text-anchor="middle">TRANSFORMATIONS</text>
+            </g>
+
+            <!-- Interchange: BigQuery -->
+            <g class="station-node" data-station="bigquery" tabindex="0" role="button" aria-label="BigQuery interchange station">
+              <rect class="st-ring" x="595" y="75" width="30" height="30" rx="8"/>
+              <text class="st-label" x="610" y="56" text-anchor="middle">BIGQUERY</text>
+              <text class="st-sub" x="610" y="124" text-anchor="middle">INTERCHANGE HUB</text>
+            </g>
+
+            <!-- Line B -->
+            <g class="station-node" data-station="montecarlo" tabindex="0" role="button" aria-label="Monte Carlo station">
+              <circle class="st-ring" cx="250" cy="175" r="12"/>
+              <text class="st-label" x="250" y="150" text-anchor="middle">MONTE CARLO</text>
+              <text class="st-sub" x="250" y="204" text-anchor="middle">OBSERVABILITY</text>
+            </g>
+
+            <g class="station-node" data-station="alerts" tabindex="0" role="button" aria-label="Health Checks station">
+              <circle class="st-ring" cx="430" cy="175" r="11"/>
+              <text class="st-label" x="430" y="150" text-anchor="middle">DATA QUALITY</text>
+              <text class="st-sub" x="430" y="204" text-anchor="middle">FRESHNESS &amp; SCHEMA</text>
+            </g>
+
+            <g class="station-node" data-station="bi" tabindex="0" role="button" aria-label="BI Reporting station">
+              <circle class="st-ring" cx="910" cy="95" r="12"/>
+              <text class="st-label" x="910" y="66" text-anchor="middle">BI REPORTING</text>
+              <text class="st-sub" x="910" y="124" text-anchor="middle">JLR ANALYTICS</text>
+            </g>
+
+            <!-- Line C -->
+            <g class="station-node" data-station="python" tabindex="0" role="button" aria-label="Python station">
+              <circle class="st-ring" cx="70" cy="260" r="12"/>
+              <text class="st-label" x="70" y="236" text-anchor="middle">PYTHON</text>
+              <text class="st-sub" x="70" y="290" text-anchor="middle">PANDAS &amp; NUMPY</text>
+            </g>
+
+            <g class="station-node" data-station="cloudshell" tabindex="0" role="button" aria-label="Cloud Shell Editor station">
+              <circle class="st-ring" cx="250" cy="260" r="11"/>
+              <text class="st-label" x="250" y="236" text-anchor="middle">CLOUD SHELL</text>
+              <text class="st-sub" x="250" y="290" text-anchor="middle">GCP EDITOR &amp; CLI</text>
+            </g>
+
+            <g class="station-node" data-station="powerautomate" tabindex="0" role="button" aria-label="Power Automate station">
+              <circle class="st-ring" cx="430" cy="260" r="11"/>
+              <text class="st-label" x="430" y="236" text-anchor="middle">POWER AUTOMATE</text>
+              <text class="st-sub" x="430" y="290" text-anchor="middle">OPS WORKFLOWS</text>
+            </g>
+
+            <g class="station-node" data-station="gitlab" tabindex="0" role="button" aria-label="GitLab station">
+              <circle class="st-ring" cx="610" cy="260" r="12"/>
+              <text class="st-label" x="610" y="236" text-anchor="middle">GITLAB</text>
+              <text class="st-sub" x="610" y="290" text-anchor="middle">VERSION CONTROL</text>
+            </g>
+
+            <g class="station-node" data-station="vscode" tabindex="0" role="button" aria-label="VS Code and Git station">
+              <circle class="st-ring" cx="790" cy="260" r="11"/>
+              <text class="st-label" x="790" y="236" text-anchor="middle">GIT / VS CODE</text>
+              <text class="st-sub" x="790" y="290" text-anchor="middle">DEV TOOLING</text>
+            </g>
+
+            <!-- Line D -->
+            <g class="station-node" data-station="llms" tabindex="0" role="button" aria-label="LLMs station">
+              <circle class="st-ring" cx="610" cy="175" r="11"/>
+              <text class="st-label" x="610" y="152" text-anchor="middle">LLMS</text>
+              <text class="st-sub" x="610" y="204" text-anchor="middle">GPT / CLAUDE / GEMINI</text>
+            </g>
+
+            <g class="station-node" data-station="rag" tabindex="0" role="button" aria-label="Prompt Engineering and RAG station">
+              <circle class="st-ring" cx="790" cy="175" r="11"/>
+              <text class="st-label" x="790" y="152" text-anchor="middle">PROMPTS &amp; RAG</text>
+              <text class="st-sub" x="790" y="204" text-anchor="middle">CLASSIFICATION</text>
+            </g>
+
+            <g class="station-node" data-station="ml" tabindex="0" role="button" aria-label="ML and Deep Learning station">
+              <circle class="st-ring" cx="910" cy="175" r="11"/>
+              <text class="st-label" x="910" y="152" text-anchor="middle">ML / CV / NLP</text>
+              <text class="st-sub" x="910" y="204" text-anchor="middle">94.7% DR MODEL</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inspector" id="station-inspector" aria-live="polite">
+          <div class="inspector-badge-col" id="insp-badges"></div>
+          <div>
+            <div class="inspector-title-row">
+              <h3 id="insp-name">Informatica</h3>
+              <span class="inspector-zone" id="insp-zone">LINE A &middot; ETL &amp; DATA INTEGRATION</span>
+            </div>
+            <p id="insp-desc"></p>
+            <div class="inspector-hint">CLICK ANY STATION NODE ON THE MAP TO INSPECT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Vertical Transit Lines (clean, thumb-friendly) -->
+      <div class="mobile-lines" id="mobile-lines"></div>
     </div>
   </section>
 
-  <section id="work">
-    <div class="section-head">
-      <h2>Experience</h2>
-    </div>
-
-    <div class="role-header">
-      <div>
-        <div class="role-title">Data Engineer</div>
-        <div class="role-org">Tata Consultancy Services (TCS) &mdash; Jaguar Land Rover (JLR) Account</div>
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-code">02</span>
+          <h2>Active Route</h2>
+        </div>
+        <span class="sec-note">Professional Experience</span>
       </div>
-      <div class="role-date">Feb 2026 &ndash; Present</div>
-    </div>
 
-    <ul class="role-bullets">
-      <li>Maintain and support enterprise SQL-based EDW pipelines processing hundreds of thousands of records for a global automotive BI team.</li>
-      <li>Build and monitor data integration workflows using <strong>Informatica</strong> alongside storage and staging layers in <strong>Google Cloud Storage (GCS)</strong> and analytical transformations in <strong>BigQuery</strong>.</li>
-      <li>Use <strong>Monte Carlo</strong> for data observability &mdash; monitoring pipeline health, freshness, volume, and schema changes to catch and triage issues early.</li>
-      <li>Write <strong>Python</strong> scripts for data validation, transformation, and operational automation, developing and testing directly inside <strong>Cloud Shell Editor</strong>.</li>
-      <li>Streamline recurring operational workflows and alerts with <strong>Power Automate</strong>, and manage code, reviews, and pipeline changes through <strong>GitLab</strong>.</li>
-      <li>Apply prompt engineering across GPT, Claude, and Gemini to automate data cleaning and classification, cutting manual effort by ~20&ndash;30%.</li>
-    </ul>
+      <article class="route-card">
+        <div class="route-top">
+          <div>
+            <div class="route-role">Data Engineer</div>
+            <div class="route-org">Tata Consultancy Services (TCS) &mdash; Jaguar Land Rover (JLR) Account</div>
+          </div>
+          <div class="route-date">FEB 2026 &ndash; PRESENT</div>
+        </div>
 
-    <div class="inline-stack" aria-label="Role technologies">
-      <span class="chip">Informatica</span>
-      <span class="chip">Monte Carlo</span>
-      <span class="chip">BigQuery</span>
-      <span class="chip">GCS</span>
-      <span class="chip">Python</span>
-      <span class="chip">SQL</span>
-      <span class="chip">Cloud Shell Editor</span>
-      <span class="chip">Power Automate</span>
-      <span class="chip">GitLab</span>
-      <span class="chip">LLMs (GPT, Claude, Gemini)</span>
+        <ul class="route-stops">
+          <li>Maintain enterprise SQL-based EDW pipelines processing <strong>hundreds of thousands of records</strong> for a global automotive Business Intelligence team.</li>
+          <li>Build and support data integration workflows in <strong>Informatica</strong> alongside raw/staging buckets in <strong>Google Cloud Storage (GCS)</strong> and warehouse transformations in <strong>BigQuery</strong>.</li>
+          <li>Monitor pipeline reliability using <strong>Monte Carlo</strong> &mdash; tracking freshness, volume, and schema anomalies to catch and triage issues before they reach BI reporting.</li>
+          <li>Develop <strong>Python</strong> validation and transformation scripts, working and testing directly inside <strong>Cloud Shell Editor</strong>.</li>
+          <li>Automate recurring operational workflows and handoffs using <strong>Power Automate</strong>, and ship code changes and reviews through <strong>GitLab</strong>.</li>
+          <li>Apply prompt engineering across <strong>GPT, Claude, and Gemini</strong> to automate data cleaning and classification, reducing manual effort by <strong>~20–30%</strong>.</li>
+        </ul>
+
+        <div class="stop-chips" aria-label="Technologies used">
+          <span class="chip">Informatica</span>
+          <span class="chip">Monte Carlo</span>
+          <span class="chip">BigQuery</span>
+          <span class="chip">GCS</span>
+          <span class="chip">Python</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Cloud Shell Editor</span>
+          <span class="chip">Power Automate</span>
+          <span class="chip">GitLab</span>
+          <span class="chip">GPT &middot; Claude &middot; Gemini</span>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="working-on">
-    <div class="section-head">
-      <h2>What I Work On</h2>
-    </div>
-    <div class="focus-grid">
-      <div class="focus-item">
-        <span class="focus-tag">ETL &amp; Storage</span>
-        <h3>Informatica, GCS &amp; BigQuery</h3>
-        <p>Moving and transforming enterprise data from staging buckets in Google Cloud Storage into BigQuery warehouse tables using Informatica and optimized SQL.</p>
-      </div>
-      <div class="focus-item">
-        <span class="focus-tag">Data Observability</span>
-        <h3>Monte Carlo</h3>
-        <p>Tracking freshness, volume, and schema anomalies across production tables to keep downstream BI reporting dependable and reduce silent failures.</p>
-      </div>
-      <div class="focus-item">
-        <span class="focus-tag">Engineering &amp; Tooling</span>
-        <h3>Python, Cloud Shell Editor &amp; GitLab</h3>
-        <p>Writing validation and transformation scripts in Python, iterating in Cloud Shell Editor, and versioning changes through GitLab merge requests and workflows.</p>
-      </div>
-      <div class="focus-item">
-        <span class="focus-tag">Process Automation</span>
-        <h3>Power Automate &amp; LLMs</h3>
-        <p>Automating repetitive team notifications, ticket handoffs, and data classification steps using Power Automate and structured prompts for GPT, Claude, and Gemini.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="stack">
-    <div class="section-head">
-      <h2>Technical Stack</h2>
-    </div>
-    <table class="stack-table" id="stack-mount"></table>
-  </section>
-
+  <!-- Projects -->
   <section id="projects">
-    <div class="section-head">
-      <h2>Selected Projects</h2>
-      <div class="filter-group" id="project-filters" role="tablist" aria-label="Filter projects">
-        <button class="filter-btn active" data-filter="all" type="button">All (5)</button>
-        <button class="filter-btn" data-filter="hackathon" type="button">Hackathons (2)</button>
-        <button class="filter-btn" data-filter="academic" type="button">Academic &amp; ML (3)</button>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-code">03</span>
+          <h2>Express Builds</h2>
+        </div>
+        <div class="filters" id="project-filters" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">All (5)</button>
+          <button class="filter-btn" data-filter="hackathon" type="button">Hackathons (2)</button>
+          <button class="filter-btn" data-filter="academic" type="button">Academic &amp; ML (3)</button>
+        </div>
       </div>
-    </div>
-    <div class="project-list" id="projects-mount"></div>
-  </section>
 
-  <section id="education">
-    <div class="section-head">
-      <h2>Education &amp; Certifications</h2>
-    </div>
-    <div class="two-col">
-      <div>
-        <div class="sub-heading">Education</div>
-        <div id="edu-mount"></div>
-        <div class="sub-heading" style="margin-top: 28px;">Leadership</div>
-        <ul class="simple-list" id="lead-mount"></ul>
-      </div>
-      <div>
-        <div class="sub-heading">Certifications</div>
-        <ul class="simple-list" id="cert-mount"></ul>
-      </div>
+      <div class="proj-grid" id="projects-mount"></div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="contact-row">
-      <div class="contact-copy">
-        <h3>Get in touch</h3>
-        <p>Open to Data Engineering and AI/GenAI Engineering conversations, collaboration, and new opportunities.</p>
+  <!-- System Index -->
+  <section id="index">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-code">04</span>
+          <h2>System Index</h2>
+        </div>
+        <span class="sec-note">Education, Certifications &amp; Leadership</span>
       </div>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:kamalesh.nutakki@gmail.com">Email me</a>
-        <button class="btn" type="button" onclick="copyEmail()">Copy address</button>
+
+      <div class="index-grid">
+        <div class="index-box">
+          <h3><span>Education</span><span>02</span></h3>
+          <div id="edu-mount"></div>
+        </div>
+
+        <div class="index-box">
+          <h3><span>Certifications</span><span>03</span></h3>
+          <ul class="idx-list" id="cert-mount"></ul>
+        </div>
+
+        <div class="index-box" style="grid-column: 1 / -1;">
+          <h3><span>Leadership</span><span>03</span></h3>
+          <ul class="idx-list" id="lead-mount"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terminus / Contact -->
+  <section id="contact" style="border-bottom:none; padding-top: 24px; padding-bottom: 12px;">
+    <div class="wrap">
+      <div class="terminus">
+        <div>
+          <div class="terminus-kicker">
+            <span class="badge b-a">END</span>
+            <span>TERMINAL STATION</span>
+          </div>
+          <h2>Let's Build<br>Reliable Data.</h2>
+          <p>Open to Data Engineering and AI/GenAI roles, pipeline conversations, or the next hackathon build.</p>
+        </div>
+        <div class="terminus-actions">
+          <a class="btn btn-light" href="mailto:kamalesh.nutakki@gmail.com">kamalesh.nutakki@gmail.com &rarr;</a>
+          <button class="btn btn-outline-light" type="button" onclick="copyEmail()">Copy Email Address</button>
+        </div>
       </div>
     </div>
   </section>
@@ -857,57 +1546,238 @@
 </main>
 
 <footer>
-  <div class="container footer-inner">
+  <div class="wrap footer-inner">
     <span id="footer-copy">&copy; 2026 Kamalesh Nutakki</span>
-    <span>Pune, Maharashtra, India</span>
+    <span>PUNE, MAHARASHTRA, INDIA &middot; HTML / CSS / JS</span>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
 
 <script>
-const STACK = [
+const STATIONS = {
+  gcs: {
+    name: "Google Cloud Storage (GCS)",
+    zone: "LINE A · STAGING & INGESTION",
+    badges: [{ cls: "b-a", text: "LINE A" }],
+    desc: "Landing and staging zone for raw and intermediate data files feeding enterprise ETL jobs and BigQuery loads."
+  },
+  informatica: {
+    name: "Informatica",
+    zone: "LINE A · ETL & DATA INTEGRATION",
+    badges: [{ cls: "b-a", text: "LINE A" }],
+    desc: "Core data integration tool I use day to day at TCS (JLR account) to run, maintain, and troubleshoot enterprise ETL pipelines."
+  },
+  sql: {
+    name: "SQL & EDW",
+    zone: "LINE A · DATA WAREHOUSING",
+    badges: [{ cls: "b-a", text: "LINE A" }],
+    desc: "Write and optimize SQL transformations across enterprise data warehouse tables handling hundreds of thousands of records."
+  },
+  bigquery: {
+    name: "BigQuery",
+    zone: "INTERCHANGE HUB · LINES A, B & D",
+    badges: [
+      { cls: "b-a", text: "LINE A" },
+      { cls: "b-b", text: "LINE B" },
+      { cls: "b-d", text: "LINE D" }
+    ],
+    desc: "Central cloud data warehouse on GCP where ingestion, transformation, Monte Carlo observability, and downstream BI analytics converge."
+  },
+  montecarlo: {
+    name: "Monte Carlo",
+    zone: "LINE B · DATA OBSERVABILITY",
+    badges: [{ cls: "b-b", text: "LINE B" }],
+    desc: "Monitors production pipeline health — catching freshness delays, volume anomalies, and schema changes before they hit downstream reporting."
+  },
+  alerts: {
+    name: "Data Quality Checks",
+    zone: "LINE B · RELIABILITY & TRIAGE",
+    badges: [{ cls: "b-b", text: "LINE B" }],
+    desc: "Investigating incidents across freshness, row counts, and schema drift to keep JLR BI reporting trustworthy and on schedule."
+  },
+  bi: {
+    name: "BI Reporting",
+    zone: "LINE B · FINAL STOP",
+    badges: [{ cls: "b-b", text: "LINE B" }],
+    desc: "Clean, validated datasets supporting global automotive Business Intelligence workflows and reporting teams."
+  },
+  python: {
+    name: "Python",
+    zone: "LINE C · VALIDATION & SCRIPTING",
+    badges: [{ cls: "b-c", text: "LINE C" }],
+    desc: "Data validation, transformation scripting, and automation with Pandas and NumPy — also powering my ML and hackathon builds."
+  },
+  cloudshell: {
+    name: "Cloud Shell Editor",
+    zone: "LINE C · CLOUD DEVELOPMENT",
+    badges: [{ cls: "b-c", text: "LINE C" }],
+    desc: "Day-to-day browser-based GCP workspace for editing scripts, running cloud CLI commands, and testing pipeline changes."
+  },
+  powerautomate: {
+    name: "Power Automate",
+    zone: "LINE C · PROCESS AUTOMATION",
+    badges: [{ cls: "b-c", text: "LINE C" }],
+    desc: "Low-code workflow automation to streamline repetitive operational alerts, handoffs, and team notifications."
+  },
+  gitlab: {
+    name: "GitLab",
+    zone: "LINE C · VERSION CONTROL & CI/CD",
+    badges: [{ cls: "b-c", text: "LINE C" }],
+    desc: "Managing pipeline code, branching, merge requests, and team reviews for production data engineering workflows."
+  },
+  vscode: {
+    name: "Git / GitHub & VS Code",
+    zone: "LINE C · LOCAL TOOLING",
+    badges: [{ cls: "b-c", text: "LINE C" }],
+    desc: "Local development, personal projects, Jupyter/Colab notebooks, and public repositories on GitHub."
+  },
+  llms: {
+    name: "GPT · Claude · Gemini",
+    zone: "LINE D · GENERATIVE AI",
+    badges: [{ cls: "b-d", text: "LINE D" }],
+    desc: "Multi-LLM workflows for data cleaning, classification, and conversational prototypes — cutting manual effort by ~20–30%."
+  },
+  rag: {
+    name: "Prompt Engineering & RAG",
+    zone: "LINE D · AI AUTOMATION",
+    badges: [{ cls: "b-d", text: "LINE D" }],
+    desc: "Structured prompting, ambiguity detection, and multi-turn dialogue design used both at work and in TCS hackathons."
+  },
+  ml: {
+    name: "ML, Deep Learning & NLP",
+    zone: "LINE D · ACADEMIC & APPLIED",
+    badges: [{ cls: "b-d", text: "LINE D" }],
+    desc: "Computer vision (Diabetic Retinopathy 94.7%, Bird Species 91.86%), Scikit-learn forecasting, and hotel-review sentiment analysis."
+  }
+};
+
+const MOBILE_LINES = [
   {
-    category: "Data & Cloud",
-    items: ["BigQuery", "Google Cloud Storage (GCS)", "Informatica", "Monte Carlo", "EDW / ETL Pipelines", "GCP"]
+    badgeCls: "b-a",
+    code: "A",
+    title: "Ingestion & EDW",
+    color: "#C83228",
+    stops: ["gcs", "informatica", "sql", "bigquery"]
   },
   {
-    category: "Languages & Scripting",
-    items: ["Python (Pandas, NumPy)", "SQL", "Java"]
+    badgeCls: "b-b",
+    code: "B",
+    title: "Observability & BI",
+    color: "#1D5B9B",
+    stops: ["montecarlo", "alerts", "bi"]
   },
   {
-    category: "Automation & DevOps",
-    items: ["Cloud Shell Editor", "Power Automate", "GitLab", "Git / GitHub", "VS Code"]
+    badgeCls: "b-c",
+    code: "C",
+    title: "Automation & CI/CD",
+    color: "#C97D00",
+    stops: ["python", "cloudshell", "powerautomate", "gitlab", "vscode"]
   },
   {
-    category: "AI / GenAI & ML",
-    items: ["Prompt Engineering", "Claude API", "GPT", "Gemini", "RAG", "Scikit-learn", "Deep Learning", "NLP"]
-  },
-  {
-    category: "Notebooks & Data Tools",
-    items: ["Google Colab", "Jupyter Notebook", "Data Cleaning & Validation"]
+    badgeCls: "b-d",
+    code: "D",
+    title: "GenAI & ML",
+    color: "#1F6E4C",
+    stops: ["llms", "rag", "ml"]
   }
 ];
 
+function selectStation(id) {
+  const s = STATIONS[id];
+  if (!s) return;
+
+  document.querySelectorAll(".station-node").forEach(n => {
+    n.classList.toggle("active", n.dataset.station === id);
+  });
+
+  document.getElementById("insp-name").textContent = s.name;
+  document.getElementById("insp-zone").textContent = s.zone;
+  document.getElementById("insp-desc").textContent = s.desc;
+
+  const badgeWrap = document.getElementById("insp-badges");
+  badgeWrap.innerHTML = s.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join("");
+}
+
+document.querySelectorAll(".station-node").forEach(node => {
+  node.addEventListener("click", () => selectStation(node.dataset.station));
+  node.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectStation(node.dataset.station);
+    }
+  });
+});
+
+// Initialize desktop inspector
+selectStation("informatica");
+
+// Build mobile vertical transit map
+const mobileMount = document.getElementById("mobile-lines");
+MOBILE_LINES.forEach((line, lineIdx) => {
+  const card = document.createElement("div");
+  card.className = "m-line-card";
+  card.innerHTML = `
+    <div class="m-line-head">
+      <span class="badge ${line.badgeCls}">${line.code}</span>
+      <span>${line.title}</span>
+    </div>
+    <div class="m-track" style="--track-color:${line.color}">
+      ${line.stops.map((id, idx) => {
+        const s = STATIONS[id];
+        const isOpen = (lineIdx === 0 && idx === 1) ? " open" : "";
+        return `
+          <button type="button" class="m-stop${isOpen}">
+            <div class="m-stop-name">
+              <span>${s.name}</span>
+              <span class="m-stop-plus">${isOpen ? "−" : "+"}</span>
+            </div>
+            <div class="m-stop-desc">${s.desc}</div>
+          </button>
+        `;
+      }).join("")}
+    </div>
+  `;
+  mobileMount.appendChild(card);
+});
+
+mobileMount.addEventListener("click", e => {
+  const btn = e.target.closest(".m-stop");
+  if (!btn) return;
+  const isOpen = btn.classList.toggle("open");
+  btn.querySelector(".m-stop-plus").textContent = isOpen ? "−" : "+";
+});
+
+// Projects
 const PROJECTS = [
   {
     kind: "hackathon",
+    badgeCls: "b-d",
+    route: "HACK-01 · LINE D",
+    bar: "var(--line-d)",
     title: "Business Analysis Requirements Clarification Chatbot",
     sub: "TCS AI Friday Season 2 — 4-Hour Hackathon · 2025",
-    desc: "Built a working AI chatbot prototype in 4 hours using the Claude API to resolve ambiguous or incomplete business requirements through multi-turn dialogue. Designed a synthetic dataset of 150 annotated scenarios across 8 categories (above the 100-scenario brief), with ambiguity detection, session state, and a refined-requirements summary view.",
+    desc: "Built a working AI chatbot prototype in 4 hours using the Claude API to resolve ambiguous or incomplete business requirements through multi-turn dialogue. Designed a synthetic dataset of 150 annotated scenarios across 8 categories (exceeding the 100-scenario brief), with ambiguity detection, session management, and a refined-requirements summary view.",
     metric: "150",
-    metricLabel: "scenarios built"
+    metricLabel: "scenarios built",
+    featured: true
   },
   {
     kind: "hackathon",
+    badgeCls: "b-c",
+    route: "HACK-02 · LINE C/D",
+    bar: "var(--line-c)",
     title: "Supply Chain Operations Console (SCMS)",
     sub: "TCS AMD AI Hackathon · 2026",
-    desc: "Built an AI-assisted supply chain console combining XGBoost and Random Forest demand forecasting with Gemini 1.5 Pro for natural-language operational insights.",
+    desc: "Built an AI-powered supply chain console combining XGBoost and Random Forest demand forecasting with Gemini 1.5 Pro for natural-language insights.",
     metric: "XGBoost + Gemini",
     metricLabel: "models used"
   },
   {
     kind: "academic",
+    badgeCls: "b-a",
+    route: "ML-01 · VISION",
+    bar: "var(--line-a)",
     title: "Detection of Diabetic Retinopathy",
     sub: "Aug 2024 – Sep 2024",
     desc: "Processed 10,000+ retinal images in Python (Pandas, NumPy) with automated preprocessing pipelines and achieved 94.7% classification accuracy through CNN optimization.",
@@ -916,14 +1786,20 @@ const PROJECTS = [
   },
   {
     kind: "academic",
+    badgeCls: "b-b",
+    route: "ML-02 · VISION",
+    bar: "var(--line-b)",
     title: "Bird Species Recognition",
     sub: "Deep Learning · Image Classification",
-    desc: "Built and cleaned an image classification dataset, trained a deep learning model to 91.86% accuracy, and validated outputs against test scenarios.",
+    desc: "Built and cleaned an image classification dataset, achieved 91.86% accuracy, and validated outputs against test scenarios.",
     metric: "91.86%",
     metricLabel: "accuracy"
   },
   {
     kind: "academic",
+    badgeCls: "b-k",
+    route: "ML-03 · NLP",
+    bar: "var(--ink)",
     title: "Sentiment Analysis of Hotel Reviews",
     sub: "Jan 2023 – Mar 2023",
     desc: "Extracted and cleaned review text and applied NLP techniques to classify sentiment, producing structured datasets for downstream analysis.",
@@ -932,6 +1808,43 @@ const PROJECTS = [
   }
 ];
 
+const projMount = document.getElementById("projects-mount");
+function renderProjects(filter = "all") {
+  projMount.innerHTML = "";
+  PROJECTS.filter(p => filter === "all" || p.kind === filter).forEach(p => {
+    const isFeatured = p.featured && filter === "all";
+    const card = document.createElement("article");
+    card.className = `proj-card${isFeatured ? " featured" : ""}`;
+    card.innerHTML = `
+      <div>
+        <div class="proj-bar" style="background:${p.bar}"></div>
+        <div class="proj-meta-top">
+          <span class="badge ${p.badgeCls}">${p.kind === "hackathon" ? "Hackathon" : "Academic / ML"}</span>
+          <span class="proj-route">${p.route}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <div class="proj-sub">${p.sub}</div>
+        <p class="proj-desc">${p.desc}</p>
+      </div>
+      <div class="proj-foot">
+        <span class="proj-foot-label">${p.metricLabel}</span>
+        <span class="proj-foot-val">${p.metric}</span>
+      </div>
+    `;
+    projMount.appendChild(card);
+  });
+}
+renderProjects();
+
+document.querySelectorAll("#project-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#project-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProjects(btn.dataset.filter);
+  });
+});
+
+// Education, Certifications & Leadership
 const EDUCATION = [
   {
     degree: "B.Tech in Computer Science and Engineering",
@@ -957,55 +1870,12 @@ const LEADERSHIP = [
   "Vice President, Anchoring Club — VIT-AP"
 ];
 
-const stackMount = document.getElementById("stack-mount");
-STACK.forEach(group => {
-  const tr = document.createElement("tr");
-  tr.innerHTML = `
-    <th scope="row">${group.category}</th>
-    <td>${group.items.map(i => `<span class="stack-item">${i}</span>`).join("")}</td>
-  `;
-  stackMount.appendChild(tr);
-});
-
-const kindLabels = { hackathon: "Hackathon", academic: "Academic & ML" };
-const projectsMount = document.getElementById("projects-mount");
-
-function renderProjects(filter = "all") {
-  projectsMount.innerHTML = "";
-  PROJECTS.filter(p => filter === "all" || p.kind === filter).forEach(p => {
-    const row = document.createElement("article");
-    row.className = "project-row";
-    row.innerHTML = `
-      <div>
-        <div class="project-kind">${kindLabels[p.kind] || p.kind}</div>
-        <h3>${p.title}</h3>
-        <div class="project-sub">${p.sub}</div>
-        <p class="project-desc">${p.desc}</p>
-      </div>
-      <div class="project-metric-box">
-        <div class="project-metric">${p.metric}</div>
-        <div class="project-metric-label">${p.metricLabel}</div>
-      </div>
-    `;
-    projectsMount.appendChild(row);
-  });
-}
-renderProjects();
-
-document.querySelectorAll("#project-filters .filter-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#project-filters .filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProjects(btn.dataset.filter);
-  });
-});
-
 const eduMount = document.getElementById("edu-mount");
 EDUCATION.forEach(ed => {
   const div = document.createElement("div");
-  div.className = "edu-item";
+  div.className = "edu-entry";
   div.innerHTML = `
-    <div class="edu-degree">${ed.degree}</div>
+    <div class="edu-deg">${ed.degree}</div>
     <div class="edu-school">${ed.school}</div>
     <div class="edu-meta">${ed.meta}</div>
   `;
@@ -1015,7 +1885,7 @@ EDUCATION.forEach(ed => {
 const certMount = document.getElementById("cert-mount");
 CERTIFICATIONS.forEach(c => {
   const li = document.createElement("li");
-  li.innerHTML = `<span>${c.name}</span><span class="list-date">${c.year}</span>`;
+  li.innerHTML = `<span>${c.name}</span><span class="idx-year">${c.year}</span>`;
   certMount.appendChild(li);
 });
 
@@ -1038,9 +1908,9 @@ function copyEmail() {
 }
 
 function showToast() {
-  const toast = document.getElementById("toast");
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2200);
+  const t = document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
 }
 </script>
 </body>
